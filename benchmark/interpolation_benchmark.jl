@@ -2,7 +2,8 @@
 #
 # Generalized Interpolation Benchmark: Performance Comparison
 #
-# Compares interpolation performance across three Julia packages:
+# Compares interpolation performance across these Julia packages:
+#   - Dierckx.jl
 #   - Interpolations.jl
 #   - DataInterpolations.jl
 #   - FastInterpolations.jl
@@ -14,7 +15,7 @@
 #   - cubic:    Cubic spline interpolation (C² continuous)
 #
 # Benchmark Structure:
-#   1. Initialization: Time to construct mpert×mpert interpolant objects
+#   1. Initialization: Time to construct mpert × mpert interpolant objects
 #   2. Scalar API: Point-by-point evaluation
 #   3. Vector API: Batch evaluation with in-place output (where supported)
 #
@@ -22,7 +23,7 @@
 #   - *SeriesInterpolant: Adaptive layout (series-contiguous + lazy transpose)
 #
 # Use Case:
-#   Simulates JPEC equilibrium matrix interpolation where npsi×mpert×mpert
+#   Simulates JPEC equilibrium matrix interpolation where npsi × mpert × mpert
 #   data requires mpert² independent interpolants along the psi direction.
 #
 # Usage:
@@ -148,7 +149,8 @@ const (NPSI, MPERT, N_EVAL_POINTS) = SIZE_PRESETS[SIZE_KEY]
     generate_test_data(npsi, mpert; seed=42) -> (psi_grid, data)
 
 Generate uniform grid and random 3D data matrix for benchmarking.
-Returns a range for psi_grid (uniform spacing) and npsi×mpert×mpert data array.
+Returns a range for psi_grid (uniform spacing)
+and npsi × mpert × mpert data array.
 """
 function generate_test_data(npsi::Int, mpert::Int; seed::Int = 42)
     Random.seed!(seed)
@@ -177,6 +179,13 @@ const METHOD_NAMES = Dict(
     :quadratic => "Quadratic Spline",
     :cubic => "Cubic Spline",
 )
+
+
+# =============================================================================
+# LinearInterpolators.jl - Generic Functions
+# =============================================================================
+
+# todo
 
 # =============================================================================
 # Interpolations.jl - Generic Functions
